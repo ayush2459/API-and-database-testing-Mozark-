@@ -23,6 +23,7 @@ They should remain modular and may need separate upstream pull requests. A singl
 - [Architecture](docs/architecture.md) — proposed component boundaries and data flow.
 - [Security model](docs/security-model.md) — trust boundaries and required controls.
 - [Implementation plan](docs/implementation-plan.md) — staged work and acceptance criteria.
+- [Database testing guide draft](docs/database-testing-guide-draft.md) — contributor draft based on open PR #752; not official documentation.
 
 ## Current milestone
 
