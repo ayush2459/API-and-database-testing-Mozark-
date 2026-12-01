@@ -1,0 +1,42 @@
+# Optics API and Database Testing — Contribution Workspace
+
+This repository is the single planning and development workspace for a proposed contribution to [Mozark Optics Framework](https://github.com/mozarkai/optics-framework).
+
+## Goal
+
+Investigate and, subject to maintainer direction, contribute a safe way to validate application APIs and database state within Optics test workflows, with authenticated and isolated access when Optics is run as a shared server.
+
+The working concept name is **Optics Secure Test Orchestration (OSTO)**. This is a name for our exploration, not an official Optics feature or an accepted upstream design.
+
+## Important scope boundary
+
+API/database validation and shared-server security are related but separate layers:
+
+- **Testing capability:** API checks and database-state assertions that can be composed with an Optics test.
+- **Security boundary:** authentication, caller identity, session ownership and resource limits for remote server users.
+
+They should remain modular and may need separate upstream pull requests. A single broad upstream PR is not assumed.
+
+## Repository contents
+
+- [Upstream audit](research/upstream-audit.md) — current main-branch capabilities and overlapping pull requests.
+- [Architecture](docs/architecture.md) — proposed component boundaries and data flow.
+- [Security model](docs/security-model.md) — trust boundaries and required controls.
+- [Implementation plan](docs/implementation-plan.md) — staged work and acceptance criteria.
+
+## Current milestone
+
+**Milestone 1: research and architecture baseline.** The documents record a snapshot of upstream as checked on 2026-12-01. Recheck the linked upstream PRs and main branch before implementation because their status can change.
+
+## Safety principles
+
+- Never accept arbitrary database URLs or unrestricted SQL from remote callers.
+- Database connections must be administrator-configured and scoped to an authorized test.
+- Prefer database-enforced read-only credentials and read-only transactions.
+- Never put credentials, tokens or sensitive query values in logs or reports.
+- Do not weaken Optics' existing remote-caller restrictions.
+- Do not duplicate an upstream change already under review; coordinate with maintainers first.
+
+## Upstream project
+
+https://github.com/mozarkai/optics-framework
