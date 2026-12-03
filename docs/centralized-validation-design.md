@@ -48,12 +48,12 @@ sequenceDiagram
         T->>D: Assert Query — SELECT status
         D-->>T: pending / processing / shipped
     end
+    T->>D: Assert Query — shipment count = 1
+    D-->>T: 1
     loop Until API expectation matches
         T->>A: Assert API — GET /orders/{id}
         A-->>T: pending / shipped (read-model lag)
     end
-    T->>D: Assert Query — shipment count = 1
-    D-->>T: 1
     T->>R: JUnit + database query evidence + API logs
 ~~~
 
@@ -178,11 +178,18 @@ The current database PR's read-only implementation still needs independent secur
 
 ## 9. Compatibility bridge and limitations
 
-The API data-step prototype and database implementation are maintained on separate branches. This workspace combines pinned revisions temporarily in CI. If their configuration models conflict, the preparation script preserves the API prototype's newer configuration validation and adds only the database configuration field and dependency registration needed by the database feature.
+The API data-step prototype and database implementation are maintained on separate branches and have conflicts in several core files. The CI preparation script combines pinned revisions temporarily, preserving the newer API prototype architecture and porting only the database capability required by the local project runner:
 
-This is an experimental compatibility bridge, not a proposed upstream merge commit. The bridge is recorded in the evidence artifact. Any additional conflict outside the explicitly reviewed configuration/documentation files stops the workflow.
+- Keep the API prototype's newer ErrorSpec registry and add database error category/codes E1001–E1003.
+- Keep the API prototype's shared build_keywords registration path and register Database there; do not add Database to KEYWORD_SOURCES or expand the SDK facade.
+- Extend OpticsBuilder with database configuration, lazy connection and cleanup.
+- Extend Session setup/teardown to pass enabled database configuration and close the adapter.
+- Preserve the API prototype's newer configuration validation while adding the databases field and dependency registration.
+- Keep unrelated live.py and poetry.lock conflicts on the API prototype side; the test runner path is the only claimed target, and SQLAlchemy is installed as the declared optional extra.
 
-Current scope is the local CSV/YAML run_project path. This proof does not establish support in optics live, MCP, optics serve, the SDK facade, optics generate, or a released package.
+The conflict list and exact source revisions are recorded in the evidence artifact. Any conflict outside the explicitly reviewed compatibility set stops the workflow.
+
+This is an experimental compatibility bridge, not a proposed upstream merge commit. Current scope is the local CSV/YAML run_project path. This proof does not establish support in optics live, MCP, optics serve, the SDK facade, optics generate, or a released package.
 
 ## 10. Upstream relationship
 
