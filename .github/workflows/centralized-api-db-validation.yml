@@ -33,6 +33,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[sqlalchemy]"
+          python -m pip install pytest-cov
 
       - name: Run upstream database/API tests and the combined project proof
         working-directory: /tmp/optics-combined
