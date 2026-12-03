@@ -60,6 +60,8 @@ python -m pytest -q \
 
 The GitHub Actions workflow performs this preparation automatically and uploads raw artifacts even when tests fail.
 
+For the full prerequisites, exact reproduction commands, expected control outcomes, upstream adoption sequence, and security checklist, see the [Maintainer Integration Guide](../docs/INTEGRATION-GUIDE.md).
+
 ## Evidence and scope
 
 The combined proof is verified for the pinned source revisions and the named CI run. Required files, provenance and acceptance criteria are listed in [../docs/evidence-ledger.md](../docs/evidence-ledger.md).
