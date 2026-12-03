@@ -38,12 +38,12 @@ jobs:
       - name: Run upstream database/API tests and the combined project proof
         working-directory: /tmp/optics-combined
         env:
-          CENTRALIZED_EVIDENCE_DIR: \${{ github.workspace }}/demo/artifacts/combined
+          CENTRALIZED_EVIDENCE_DIR: ${{ github.workspace }}/demo/artifacts/combined
         run: |
           python -m pytest -q \
             tests/units/api/test_database.py \
             tests/integration/test_data_steps.py \
-            "\${{ github.workspace }}/demo/test_combined_optics_api_database.py"
+            "${{ github.workspace }}/demo/test_combined_optics_api_database.py"
 
       - name: Capture combined source diff summary
         if: always()
