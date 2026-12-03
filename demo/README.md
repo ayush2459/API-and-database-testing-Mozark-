@@ -23,7 +23,7 @@ Its successful CI baseline is [run #47039784669](https://github.com/ayush2459/AP
 
 ## 3. Combined Optics API + database proof
 
-The new test in test_combined_optics_api_database.py is designed to execute these steps in one Optics project run:
+The test in test_combined_optics_api_database.py executes these steps in one Optics project run. This combined proof passed in [GitHub Actions run #47041993818](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818), with 16 tests passed. The [raw evidence artifact](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818/artifacts/15688409478) includes JUnit and db_queries.json for both controls:
 
 1. Invoke API creates an order.
 2. Assert Query waits for the system-of-record order status to become shipped.
@@ -34,11 +34,11 @@ The fixture delays the API read model after the database update so both polling 
 
 ### Positive control
 
-The shipment row is written. Both database assertions and the API assertion should pass.
+The shipment row is written. Both database assertions and the API assertion pass. The observed database query attempts were 5 for the order status and 1 for the shipment count.
 
 ### Negative control
 
-The API read model still reaches shipped, but the fixture deliberately omits the shipment row. Assert API should pass and Assert Query should fail. The overall project should fail.
+The API read model still reaches shipped, but the fixture deliberately omits the shipment row. Assert API passes and Assert Query fails with E1003. JUnit records both keyword outcomes. The overall project fails as expected.
 
 This control demonstrates why an API-only success is not sufficient.
 
@@ -62,6 +62,6 @@ The GitHub Actions workflow performs this preparation automatically and uploads 
 
 ## Evidence and scope
 
-The combined proof is not considered successful until its own Actions run is complete and the uploaded artifact has been inspected. Required files and acceptance criteria are listed in [../docs/evidence-ledger.md](../docs/evidence-ledger.md).
+The combined proof is verified for the pinned source revisions and the named CI run. Required files, provenance and acceptance criteria are listed in [../docs/evidence-ledger.md](../docs/evidence-ledger.md).
 
 The test uses a loopback HTTP server, a temporary SQLite database, fixed SELECT statements, and CI environment variables for secrets. It is not a production deployment or a remote database-access implementation.
