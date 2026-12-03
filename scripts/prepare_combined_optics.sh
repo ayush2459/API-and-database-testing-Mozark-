@@ -90,6 +90,10 @@ if git -C "$OPTICS_DIR" rev-parse -q --verify MERGE_HEAD >/dev/null; then
 fi
 
 MERGED_SHA="$(git -C "$OPTICS_DIR" rev-parse HEAD)"
+if ! git -C "$OPTICS_DIR" merge-base --is-ancestor "$DB_SHA" HEAD; then
+  echo "Database implementation commit is not present in the combined checkout" >&2
+  exit 3
+fi
 git -C "$OPTICS_DIR" status --short > "$EVIDENCE_DIR/merged-tree-status.txt"
 git -C "$OPTICS_DIR" log --oneline --decorate -3 > "$EVIDENCE_DIR/combined-source-history.txt"
 git -C "$OPTICS_DIR" diff --stat "$MERGE_BASE" HEAD > "$EVIDENCE_DIR/combined-diff-stat.txt"
