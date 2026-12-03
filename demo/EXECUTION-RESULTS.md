@@ -1,52 +1,58 @@
-# Execution results — real-time API + database demo
+# Execution results — API + database validation workspace
 
-**Result: PASS** — direct execution of the demo and its regression tests.
+This file separates completed evidence from the new combined proof awaiting its own CI execution.
 
-## Observed workflow
+## 1. Standalone demo — previously verified
+
+The standalone order-processing proof observed the following state progression in one local run:
 
 | Elapsed time (ms) | Step | Observation |
 |---:|---|---|
-| 15 | `POST /orders` | HTTP 201; status = `pending` |
-| 17 | `GET /orders/{id}` | HTTP 200; status = `pending` |
-| 375 | `GET /orders/{id}` | HTTP 200; status = `processing` |
-| 730 | `GET /orders/{id}` | HTTP 200; status = `shipped` |
+| 15 | POST /orders | HTTP 201; status = pending |
+| 17 | GET /orders/{id} | HTTP 200; status = pending |
+| 375 | GET /orders/{id} | HTTP 200; status = processing |
+| 730 | GET /orders/{id} | HTTP 200; status = shipped |
 | 731 | SQLite shipment query | Exactly one matching row |
 
-Timings are observations from one run in the execution environment, not benchmarks or performance guarantees.
+These are observations from one run, not benchmarks or performance guarantees.
 
-## Regression tests
+Standalone regression tests previously passed:
 
-```text
+~~~text
 test_api_status_and_database_row_converge ... ok
 test_unknown_order_returns_404 ... ok
 
 Ran 2 tests
 OK
-```
+~~~
 
-## What the PASS proves
+## 2. Optics API-runner integration — previously verified
 
-- The create-order API responds with `pending`.
-- The API state advances to `processing` and then `shipped`.
-- The persisted database state independently reaches exactly one shipment row for that order.
-- The test fails if the API does not converge or the shipment row is missing/duplicated.
-- Unknown order IDs return HTTP 404.
+[GitHub Actions run #47039784669](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47039784669) completed successfully.
 
-## What it does not prove
+Observed in that run:
+- standalone demo: PASS;
+- standalone regression tests: 2 passed;
+- Optics project-runner integration: 1 passed;
+- Optics JUnit report generated;
+- combined JSON evidence artifact uploaded.
 
-This is a standalone standard-library proof of concept. It does not run inside the Optics Framework runner, does not implement Optics keywords or its project-file syntax, and does not validate the framework's report integration or production security model. GitHub Actions was configured on the demo branch, but no Actions run was available to verify at the time this report was written; the PASS above is from direct execution.
+The integration called Optics run_project and executed Invoke API plus Assert API. The test harness then queried SQLite and checked for exactly one shipment row.
 
+**Important boundary:** the SQLite assertion in this baseline was performed by the pytest harness, not by Optics Assert Query. This run does not prove a unified in-runner API/database workflow.
 
-## Optics project-runner integration
+## 3. Combined Optics API + database proof — pending its own CI result
 
-The order scenario was also executed through the Optics `run_project` path using the maintainer's `Margesh06/optics-framework@prototype/data-steps` branch.
+The new proof branch adds:
+- a temporary CI-only combination of the pinned API data-step prototype and database implementation;
+- one positive control with Invoke API, Assert Query and Assert API in the same project;
+- one negative control where the API read model reports shipped but the shipment row is intentionally absent;
+- checks for the generated JUnit report and db_queries.json;
+- a fixture-token scan over Optics output files;
+- a machine-readable evidence manifest with source revisions and observed outcomes.
 
-- GitHub Actions runner-integration job: **1 passed**.
-- The generated Optics JUnit report was present.
-- The API test created the order once and used `Assert API` to wait for `shipped`.
-- The integration harness independently checked SQLite and required one shipment row.
-- The test also checked that the demo authorization token did not appear in the generated Optics output files.
+**Status: not yet verified.** Do not mark the combined proof as passing until the new GitHub Actions workflow completes and the uploaded artifact has been inspected.
 
-Latest successful full CI run (both jobs green): https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47039784669\n\nThe first combined attempt exposed a test-discovery mistake; the workflow was corrected to keep unittest and pytest discovery separate. The corrected full run passed both jobs.
+Expected artifact name: centralized-api-database-validation-evidence.
 
-**Important scope note:** the SQLite assertion is still performed by the test harness, not by Optics' `Assert Query` keyword. The #1150 API prototype and the separate #752 database PR are not yet combined in one upstream runner build. This demo therefore proves API runner integration plus persisted-state verification, not a unified in-runner API/database keyword.
+The acceptance checklist is in [../docs/evidence-ledger.md](../docs/evidence-ledger.md).
