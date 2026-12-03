@@ -50,6 +50,7 @@ That earlier run passed the standalone demo, 2 standalone regression tests, and 
 ## Contents
 
 - [Maintainer handoff](docs/maintainer-handoff.md)
+- [Maintainer integration and reproduction guide](docs/INTEGRATION-GUIDE.md)
 
 - [The problem](#the-problem)
 - [The centralized workflow](#the-centralized-workflow)
