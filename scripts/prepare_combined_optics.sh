@@ -64,7 +64,7 @@ if field not in source:
 start = source.find("DEPENDENCY_KEYS: List[str] = [")
 if start < 0:
     raise SystemExit("Cannot safely register database config: DEPENDENCY_KEYS not found")
-end = source.find("]", start)
+end = source.find("\n    ]", start)
 block = source[start:end]
 if '"databases"' not in block and "'databases'" not in block:
     anchor = '"llm_models"'
