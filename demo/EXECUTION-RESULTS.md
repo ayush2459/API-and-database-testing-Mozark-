@@ -35,3 +35,18 @@ OK
 ## What it does not prove
 
 This is a standalone standard-library proof of concept. It does not run inside the Optics Framework runner, does not implement Optics keywords or its project-file syntax, and does not validate the framework's report integration or production security model. GitHub Actions was configured on the demo branch, but no Actions run was available to verify at the time this report was written; the PASS above is from direct execution.
+
+
+## Optics project-runner integration
+
+The order scenario was also executed through the Optics `run_project` path using the maintainer's `Margesh06/optics-framework@prototype/data-steps` branch.
+
+- GitHub Actions runner-integration job: **1 passed**.
+- The generated Optics JUnit report was present.
+- The API test created the order once and used `Assert API` to wait for `shipped`.
+- The integration harness independently checked SQLite and required one shipment row.
+- The test also checked that the demo authorization token did not appear in the generated Optics output files.
+
+Run evidence: https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47039713804
+
+**Important scope note:** the SQLite assertion is still performed by the test harness, not by Optics' `Assert Query` keyword. The #1150 API prototype and the separate #752 database PR are not yet combined in one upstream runner build. This demo therefore proves API runner integration plus persisted-state verification, not a unified in-runner API/database keyword.
