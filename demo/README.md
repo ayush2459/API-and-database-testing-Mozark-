@@ -1,37 +1,67 @@
-# Real-time API + database workflow demo
+# Executable API + database workflow demonstrations
 
-This is an isolated proof of concept in the personal contribution workspace. It demonstrates the workflow idea and now includes an integration test that exercises the API portion through the Optics project runner.
+This directory contains three distinct levels of evidence. Keep their claims separate.
 
-## Two levels of execution
+## 1. Standalone HTTP + SQLite proof
 
-### 1. Standalone demo
+Run from the repository root:
 
-1. A client creates an order through `POST /orders`.
-2. The API initially returns `pending`.
-3. A background worker advances the order through `processing` to `shipped`.
-4. A test polls the API and independently queries SQLite.
-5. The workflow passes only when the API reports `shipped` and exactly one shipment row exists.
-
-Run from the repository root with Python 3.10+:
-
-```bash
+~~~bash
 python demo/run_demo.py
-python -m unittest discover -s demo -p 'test_*.py' -v
-```
+python -m unittest discover -s demo -p 'test_order_processing.py' -v
+~~~
 
-### 2. Optics project-runner integration
+The standalone service creates an order, advances it through pending, processing and shipped, and verifies the persisted shipment row. It uses only the Python standard library.
 
-`test_optics_runner_integration.py` writes a real Optics project layout at runtime (`config.yaml`, `api.yaml`, `modules/modules.csv`, and `test_cases/test_cases.csv`). It then calls Optics' `run_project` and verifies the generated JUnit report. The API steps use `Invoke API` and `Assert API` from the maintainer's prototype branch:
+## 2. Earlier Optics API-runner integration
 
-`Margesh06/optics-framework@prototype/data-steps`
+The earlier test in test_optics_runner_integration.py creates a real Optics project layout and calls Optics run_project. Invoke API and Assert API execute inside Optics. The test harness independently checks the SQLite state.
 
-GitHub Actions checks out that exact branch, installs it, runs the integration test, and uploads a combined JSON evidence artifact.
+**Boundary:** This earlier test does not execute Optics Assert Query. It is an API-runner integration plus harness-level database verification.
 
-**Important database boundary:** the Optics runner currently executes the API steps. The SQLite shipment assertion is performed by the integration test harness, not by Optics' `Assert Query` keyword. The `Assert Query` implementation is in separate, unmerged PR #752 and is not present in the #1150 data-steps prototype branch. We are not claiming a unified in-runner API + database keyword/report yet.
+Its successful CI baseline is [run #47039784669](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47039784669).
 
-## Boundaries
+## 3. Combined Optics API + database proof
 
-- Local loopback HTTP server only; temporary SQLite database; no production service.
-- SQL is fixed in the test; no arbitrary SQL endpoint is exposed.
-- The demo uses a prototype branch, not the current Optics main branch or a released version.
-- This is a companion integration fixture, not an Optics feature or production security certification.
+The new test in test_combined_optics_api_database.py is designed to execute these steps in one Optics project run:
+
+1. Invoke API creates an order.
+2. Assert Query waits for the system-of-record order status to become shipped.
+3. Assert Query checks that exactly one shipment row exists.
+4. Assert API waits for the API-facing read model to report shipped.
+
+The fixture delays the API read model after the database update so both polling paths are exercised.
+
+### Positive control
+
+The shipment row is written. Both database assertions and the API assertion should pass.
+
+### Negative control
+
+The API read model still reaches shipped, but the fixture deliberately omits the shipment row. Assert API should pass and Assert Query should fail. The overall project should fail.
+
+This control demonstrates why an API-only success is not sufficient.
+
+### Run it through the pinned integration workflow
+
+~~~bash
+bash scripts/prepare_combined_optics.sh
+~~~
+
+The script reconstructs the pinned API and database source revisions in /tmp/optics-combined. Install the combined checkout with SQLAlchemy support, then run the targeted tests from that checkout:
+
+~~~bash
+python -m pip install -e ".[sqlalchemy]"
+python -m pytest -q \
+  tests/units/api/test_database.py \
+  tests/integration/test_data_steps.py \
+  /path/to/workspace/demo/test_combined_optics_api_database.py
+~~~
+
+The GitHub Actions workflow performs this preparation automatically and uploads raw artifacts even when tests fail.
+
+## Evidence and scope
+
+The combined proof is not considered successful until its own Actions run is complete and the uploaded artifact has been inspected. Required files and acceptance criteria are listed in [../docs/evidence-ledger.md](../docs/evidence-ledger.md).
+
+The test uses a loopback HTTP server, a temporary SQLite database, fixed SELECT statements, and CI environment variables for secrets. It is not a production deployment or a remote database-access implementation.
