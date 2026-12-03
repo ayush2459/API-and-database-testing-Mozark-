@@ -277,6 +277,7 @@ def test_api_and_database_assertions_pass_in_one_optics_project(tmp_path, shop):
         "source_revisions": {
             "api_prototype": "Margesh06/optics-framework@033b3c559d3fb114ed3fcaff818279aa63825ec1",
             "database_pr": "21prnv/optics-framework@ccf56930fc31c6581f59f77d2b09a4ad19cda2e7",
+            "sqlite_readonly_guard": "CI-only PRAGMA query_only patch applied by scripts/prepare_combined_optics.sh",
         },
     }
     _capture(tmp_path, "positive", evidence)
@@ -336,6 +337,7 @@ def test_database_assertion_catches_missing_write_after_api_passes(tmp_path, sho
         "source_revisions": {
             "api_prototype": "Margesh06/optics-framework@033b3c559d3fb114ed3fcaff818279aa63825ec1",
             "database_pr": "21prnv/optics-framework@ccf56930fc31c6581f59f77d2b09a4ad19cda2e7",
+            "sqlite_readonly_guard": "CI-only PRAGMA query_only patch applied by scripts/prepare_combined_optics.sh",
         },
     }
     _capture(tmp_path, "negative-control", evidence)
