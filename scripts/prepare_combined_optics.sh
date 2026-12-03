@@ -5,8 +5,8 @@ API_REPO="https://github.com/Margesh06/optics-framework.git"
 DB_REPO="https://github.com/21prnv/optics-framework.git"
 API_SHA="033b3c559d3fb114ed3fcaff818279aa63825ec1"
 DB_SHA="ccf56930fc31c6581f59f77d2b09a4ad19cda2e7"
-OPTICS_DIR="\${OPTICS_DIR:-/tmp/optics-combined}"
-EVIDENCE_DIR="\${EVIDENCE_DIR:-\${GITHUB_WORKSPACE:-$PWD}/demo/artifacts/combined}"
+OPTICS_DIR="${OPTICS_DIR:-/tmp/optics-combined}"
+EVIDENCE_DIR="${EVIDENCE_DIR:-${GITHUB_WORKSPACE:-$PWD}/demo/artifacts/combined}"
 
 rm -rf "$OPTICS_DIR"
 mkdir -p "$EVIDENCE_DIR"
@@ -15,6 +15,8 @@ git clone "$API_REPO" "$OPTICS_DIR"
 git -C "$OPTICS_DIR" checkout --detach "$API_SHA"
 git -C "$OPTICS_DIR" remote add database-pr "$DB_REPO"
 git -C "$OPTICS_DIR" fetch database-pr "$DB_SHA"
+git -C "$OPTICS_DIR" config user.name "github-actions[bot]"
+git -C "$OPTICS_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
 MERGE_BASE="$(git -C "$OPTICS_DIR" merge-base "$API_SHA" FETCH_HEAD)"
 printf '%s\n' "$MERGE_BASE" > "$EVIDENCE_DIR/merge-base.txt"
@@ -26,7 +28,7 @@ set -e
 
 if [ "$MERGE_STATUS" -ne 0 ]; then
   mapfile -t CONFLICTS < <(git -C "$OPTICS_DIR" diff --name-only --diff-filter=U)
-  for path in "\${CONFLICTS[@]}"; do
+  for path in "${CONFLICTS[@]}"; do
     case "$path" in
       CLAUDE.md|optics_framework/common/config_handler.py)
         git -C "$OPTICS_DIR" checkout --ours -- "$path"
@@ -34,7 +36,7 @@ if [ "$MERGE_STATUS" -ne 0 ]; then
         ;;
       *)
         echo "Unreviewed merge conflict: $path" >&2
-        printf '%s\n' "\${CONFLICTS[@]}" > "$EVIDENCE_DIR/unresolved-conflicts.txt"
+        printf '%s\n' "${CONFLICTS[@]}" > "$EVIDENCE_DIR/unresolved-conflicts.txt"
         exit 2
         ;;
     esac
@@ -69,7 +71,14 @@ if '"databases"' not in block and "'databases'" not in block:
     if anchor not in block:
         raise SystemExit("Cannot safely register database config: llm_models anchor not found")
     absolute = start + block.index(anchor) + len(anchor)
-    source = source[:absolute] + ",\n        \"databases\"" + source[absolute:]
+    tail = source[absolute:]
+    leading = len(tail) - len(tail.lstrip())
+    if tail[leading:].startswith(","):
+        absolute += leading + 1
+        insertion = "\n        \"databases\","
+    else:
+        insertion = ",\n        \"databases\""
+    source = source[:absolute] + insertion + source[absolute:]
 
 path.write_text(source)
 PY
@@ -82,6 +91,8 @@ fi
 
 MERGED_SHA="$(git -C "$OPTICS_DIR" rev-parse HEAD)"
 git -C "$OPTICS_DIR" status --short > "$EVIDENCE_DIR/merged-tree-status.txt"
+git -C "$OPTICS_DIR" log --oneline --decorate -3 > "$EVIDENCE_DIR/combined-source-history.txt"
+git -C "$OPTICS_DIR" diff --stat "$MERGE_BASE" HEAD > "$EVIDENCE_DIR/combined-diff-stat.txt"
 
 cat > "$EVIDENCE_DIR/source-revisions.json" <<JSON
 {
