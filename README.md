@@ -27,21 +27,23 @@ This repository is a personal, evidence-driven workspace for investigating that 
 | Standalone API + SQLite scenario | Implemented |
 | API scenario through Optics project runner | Previously verified in GitHub Actions |
 | Optics Assert Query implementation | Exists in separate, unmerged PR #752 |
-| Combined Assert API + Assert Query in one project run | New CI proof being built on pinned prototype revisions |
+| Combined Assert API + Assert Query in one project run | **Verified in CI — 16 tests passed** |
 | Positive and negative controls | Included in the combined proof test |
 | Upstream repository changes | None made by this workspace |
 
-### Existing verified baseline
+### Verified combined proof
 
-<kbd>PASS</kbd> [GitHub Actions run #47039784669](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47039784669)
+**PASS** — [GitHub Actions run #47041993818](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818) completed with **16 tests passed**.
 
-That run passed:
-- standalone demo;
-- 2 standalone regression tests;
-- 1 Optics project-runner integration test;
-- JUnit report generation and evidence-artifact upload.
+[Inspect the raw evidence artifact](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818/artifacts/15688409478)
 
-**Scope boundary:** In that earlier run, Optics executed the API steps. The SQLite assertion was performed by the pytest harness, not by Optics Assert Query. The new combined proof is designed to close that evidence gap. Its result must be judged from its own CI run and downloadable artifact.
+The same Optics run_project execution performed Invoke API, two Assert Query checks, and Assert API. The positive control persisted one shipment row and passed. The negative control let the API report shipped but omitted the shipment row; Assert API passed and Assert Query failed with E1003. Both controls generated JUnit and database query reports, and both passed the fixture-token output scan.
+
+### Earlier verified baseline
+
+[GitHub Actions run #47039784669](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47039784669)
+
+That earlier run passed the standalone demo, 2 standalone regression tests, and 1 Optics project-runner API integration test. Its SQLite assertion was performed by the pytest harness, not by Optics Assert Query. The new run above is the evidence for the combined in-runner workflow.
 
 ---
 
@@ -283,6 +285,7 @@ A green check alone is not enough. The CI artifact is intended to preserve:
 | negative-control/junit_output.xml | Project failure report |
 | negative-control/db_queries.json | The failing database assertion and reason |
 | combined-diff-stat.txt | Shows the temporary integration change scope |
+| resolved-conflicts.txt | Records the manually reviewed compatibility conflicts |
 
 The complete checklist is in [docs/evidence-ledger.md](docs/evidence-ledger.md).
 
