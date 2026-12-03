@@ -246,6 +246,9 @@ def test_api_and_database_assertions_pass_in_one_optics_project(tmp_path, shop):
     query_report = output / "db_queries.json"
     assert junit.is_file(), "Optics did not generate the JUnit report"
     assert query_report.is_file(), "Database keywords did not generate db_queries.json"
+    junit_text = junit.read_text(encoding="utf-8")
+    assert 'name="Assert API" status="PASS"' in junit_text
+    assert junit_text.count('name="Assert Query" status="PASS"') == 2
 
     report = json.loads(query_report.read_text(encoding="utf-8"))
     status, shipment_count = _read_db(shop.db_path)
@@ -270,6 +273,7 @@ def test_api_and_database_assertions_pass_in_one_optics_project(tmp_path, shop):
         },
         "secrets": {"token_absent_from_optics_output": not leaked},
         "report_files": {"junit_generated": junit.is_file(), "db_queries_generated": query_report.is_file()},
+        "junit_keyword_checks": {"assert_api_pass": 'name="Assert API" status="PASS"' in junit_text, "assert_query_pass_count": junit_text.count('name="Assert Query" status="PASS"')},
         "source_revisions": {
             "api_prototype": "Margesh06/optics-framework@033b3c559d3fb114ed3fcaff818279aa63825ec1",
             "database_pr": "21prnv/optics-framework@ccf56930fc31c6581f59f77d2b09a4ad19cda2e7",
@@ -304,9 +308,14 @@ def test_database_assertion_catches_missing_write_after_api_passes(tmp_path, sho
     query_report = output / "db_queries.json"
     assert junit.is_file()
     assert query_report.is_file()
+    junit_text = junit.read_text(encoding="utf-8")
+    assert 'name="Assert API" status="PASS"' in junit_text
+    assert 'name="Assert Query" status="FAIL"' in junit_text
 
     report = json.loads(query_report.read_text(encoding="utf-8"))
     status, shipment_count = _read_db(shop.db_path)
+    output_files = [p for p in output.rglob("*") if p.is_file()]
+    leaked = [p.name for p in output_files if TOKEN in p.read_text(errors="replace")]
     evidence = {
         "scenario": "negative-control-api-success-database-write-missing",
         "result": "EXPECTED_FAILURE" if not passed and "shipped" in shop.api_reads and shipment_count == 0 else "UNEXPECTED",
@@ -322,6 +331,8 @@ def test_database_assertion_catches_missing_write_after_api_passes(tmp_path, sho
             "query_results": report.get("queries"),
         },
         "expected_behavior": "API assertion passes; database assertion fails because the shipment row is absent",
+        "junit_keyword_checks": {"assert_api_pass": 'name="Assert API" status="PASS"' in junit_text, "assert_query_fail": 'name="Assert Query" status="FAIL"' in junit_text},
+        "secrets": {"token_absent_from_optics_output": not leaked},
         "source_revisions": {
             "api_prototype": "Margesh06/optics-framework@033b3c559d3fb114ed3fcaff818279aa63825ec1",
             "database_pr": "21prnv/optics-framework@ccf56930fc31c6581f59f77d2b09a4ad19cda2e7",
@@ -336,3 +347,4 @@ def test_database_assertion_catches_missing_write_after_api_passes(tmp_path, sho
     assert report["summary"]["fail"] == 1
     assert report["queries"][-1]["status"] == "fail"
     assert report["queries"][-1]["attempts"] == 1
+    assert not leaked
