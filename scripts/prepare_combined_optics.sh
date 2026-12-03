@@ -37,7 +37,7 @@ if [ "$MERGE_STATUS" -ne 0 ]; then
         ;;
       *)
         echo "Unreviewed merge conflict: $path" >&2
-        printf '%s\n' "${CONFLICTS[@]}" > "$EVIDENCE_DIR/unresolved-conflicts.txt"
+printf '%s\n' "${CONFLICTS[@]:-No merge conflicts}" > "$EVIDENCE_DIR/resolved-conflicts.txt"
         exit 2
         ;;
     esac
@@ -284,7 +284,7 @@ cat > "$EVIDENCE_DIR/source-revisions.json" <<JSON
   "merge_base": "$MERGE_BASE",
   "combined_validation_commit": "$MERGED_SHA",
   "integration_method": "temporary CI-only merge; no upstream branch or repository is modified",
-  "compatibility_bridge": "preserve API prototype config validation and add databases config field plus dependency registration only when absent"
+  "compatibility_bridge": "preserve the API prototype error model and shared build_keywords path; port database error codes, OpticsBuilder database factory/lifecycle, Session config/cleanup, Config databases field/registration, and runner keyword registration; leave live.py and poetry.lock on the API prototype side"
 }
 JSON
 
