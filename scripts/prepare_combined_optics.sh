@@ -246,7 +246,18 @@ replace_once(
     "keyword bundle return",
 )
 
-print("Ported database error codes, builder lifecycle, session lifecycle, and project-runner keyword registration.")
+# SQLite DDL is not reliably rolled back by Python sqlite3 transaction semantics.
+# Enable SQLite's connection-level read-only guard before executing any user statement.
+replace_once(
+    "optics_framework/engines/databases/sqlalchemy.py",
+    "        with connection:\\n            try:\\n                # no_parameters:",
+    "        with connection:\\n            try:\\n                if self._engine.dialect.name == \"sqlite\":\\n"
+    "                    connection.exec_driver_sql(\"PRAGMA query_only = ON\")\\n"
+    "                # no_parameters:",
+    "SQLite query_only guard",
+)
+
+print("Ported database wiring and applied the SQLite query_only guard in the temporary validation checkout.")
 PY
 
 git -C "$OPTICS_DIR" add \
@@ -254,7 +265,8 @@ git -C "$OPTICS_DIR" add \
   optics_framework/common/error.py \
   optics_framework/common/optics_builder.py \
   optics_framework/common/session_manager.py \
-  optics_framework/api/keywords.py
+  optics_framework/api/keywords.py \\
+  optics_framework/engines/databases/sqlalchemy.py
 
 if git -C "$OPTICS_DIR" rev-parse -q --verify MERGE_HEAD >/dev/null; then
   git -C "$OPTICS_DIR" commit -m "test: combine API and database data-step prototypes"
