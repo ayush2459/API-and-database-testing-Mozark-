@@ -1,6 +1,6 @@
 # Execution results — API + database validation workspace
 
-This file separates completed evidence from the new combined proof awaiting its own CI execution.
+This file separates completed evidence from the earlier baseline. Results below come from the named GitHub Actions runs and their uploaded artifacts.
 
 ## 1. Standalone demo — previously verified
 
@@ -26,7 +26,7 @@ Ran 2 tests
 OK
 ~~~
 
-## 2. Optics API-runner integration — previously verified
+## 2. Earlier Optics API-runner integration — verified baseline
 
 [GitHub Actions run #47039784669](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47039784669) completed successfully.
 
@@ -41,18 +41,63 @@ The integration called Optics run_project and executed Invoke API plus Assert AP
 
 **Important boundary:** the SQLite assertion in this baseline was performed by the pytest harness, not by Optics Assert Query. This run does not prove a unified in-runner API/database workflow.
 
-## 3. Combined Optics API + database proof — pending its own CI result
+## 3. Combined Optics API + database proof — verified
 
-The new proof branch adds:
-- a temporary CI-only combination of the pinned API data-step prototype and database implementation;
-- one positive control with Invoke API, Assert Query and Assert API in the same project;
-- one negative control where the API read model reports shipped but the shipment row is intentionally absent;
-- checks for the generated JUnit report and db_queries.json;
-- a fixture-token scan over Optics output files;
-- a machine-readable evidence manifest with source revisions and observed outcomes.
+<badge>PASS</badge> [GitHub Actions run #47041993818](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818)
 
-**Status: not yet verified.** Do not mark the combined proof as passing until the new GitHub Actions workflow completes and the uploaded artifact has been inspected.
+The run completed successfully with **16 tests passed**. It reconstructed the two pinned Optics prototype revisions in a temporary CI checkout, installed the combined runner, executed the targeted upstream tests and both combined controls, and uploaded the raw evidence artifact.
 
-Expected artifact name: centralized-api-database-validation-evidence.
+[Download the combined evidence artifact from GitHub Actions](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818/artifacts/15688409478)
 
-The acceptance checklist is in [../docs/evidence-ledger.md](../docs/evidence-ledger.md).
+### Positive control — PASS
+
+One Optics run_project execution contained:
+1. Invoke API — created one order;
+2. Assert Query — waited for the database order status to become shipped;
+3. Assert Query — verified exactly one shipment row;
+4. Assert API — waited for the API read model to report shipped.
+
+Observed evidence:
+- API create requests: 1;
+- API observed pending responses before shipped;
+- database order status: shipped;
+- shipment rows: 1;
+- database assertions: 2 passed, 0 failed;
+- database polling attempts: 5 for order status, 1 for shipment count;
+- JUnit contains passing Invoke API, both Assert Query steps, and Assert API;
+- fixture token absent from captured Optics output files.
+
+### Negative control — expected failure, verified
+
+The fixture intentionally omitted the shipment insert while allowing the API read model to report shipped.
+
+Observed evidence:
+- API assertion: PASS;
+- database shipment rows: 0;
+- database assertion: FAIL, expected 1 and observed 0;
+- Optics error code: E1003;
+- JUnit explicitly records Assert API as PASS and Assert Query as FAIL;
+- fixture token absent from captured Optics output files.
+
+This is the key demonstration: an API-only check would have passed, while the combined workflow detected the missing persisted shipment.
+
+### Source provenance
+
+The combined run used these pinned upstream revisions:
+
+| Source | Revision |
+|---|---|
+| API data-step prototype | Margesh06/optics-framework@033b3c559d3fb114ed3fcaff818279aa63825ec1 |
+| Database implementation | 21prnv/optics-framework@ccf56930fc31c6581f59f77d2b09a4ad19cda2e7 |
+| Merge base | f4522a531d4e16c09b7ef75888b5449ab5e66559 |
+| Temporary combined validation commit | b2e51fb832aa91d542320a9320c5e5c750ef60af |
+
+The temporary integration preserves the API prototype's newer runner/error architecture and ports the database builder, session lifecycle, config and project-runner keyword registration. It is not an upstream merge and does not modify either upstream repository.
+
+## 4. Scope and limitations
+
+The combined proof validates the local CSV/YAML run_project path with the two pinned prototype revisions. It does not establish support in a released Optics package, optics live, MCP, optics serve, the SDK facade, or optics generate.
+
+The database implementation still requires separate security review before production adoption, particularly around read-only enforcement and transaction behavior across supported SQL engines.
+
+The evidence ledger records the exact acceptance criteria and provenance rules in [../docs/evidence-ledger.md](../docs/evidence-ledger.md).
