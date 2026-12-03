@@ -63,7 +63,8 @@ python -m pip install pytest-cov
 python -m pytest -q \
   tests/units/api/test_database.py \
   tests/integration/test_data_steps.py \
-  "$WORKSPACE_ROOT/demo/test_combined_optics_api_database.py"
+  "$WORKSPACE_ROOT/demo/test_combined_optics_api_database.py" \
+  "$WORKSPACE_ROOT/demo/test_sqlite_readonly_guard.py"
 ```
 
 The command above intentionally mirrors `.github/workflows/centralized-api-db-validation.yml`. The CI workflow is the authoritative reproduction path for the published result. If the workspace is not at the expected location, set `WORKSPACE_ROOT` to its absolute path before running the test command.
@@ -119,6 +120,19 @@ Expected observations:
 - the overall negative-control project execution fails as designed.
 
 The negative control is an expected test failure inside a passing pytest regression test. It must not be mistaken for a failing CI job.
+
+### SQLite read-only regression
+
+The temporary CI checkout applies a narrowly scoped SQLite guard before executing each statement:
+
+```python
+if self._engine.dialect.name == "sqlite":
+    connection.exec_driver_sql("PRAGMA query_only = ON")
+```
+
+This is necessary because Python's SQLite driver can execute DDL outside the transaction rollback behavior relied on by the original engine. The additional regression test attempts `DELETE`, `DROP TABLE`, `CREATE TABLE`, and `ALTER TABLE`; each must raise `E1002` and leave the original table and row unchanged. A normal `SELECT` must still succeed.
+
+**Scope:** this guard is applied only by the personal proof's temporary CI preparation script. It is not yet a commit to the upstream Optics PR or maintainer prototype. The upstream implementation should adopt and test the equivalent guard in its own source before the feature is described as fixed.
 
 ## 6. How to evaluate adoption on an upstream integration branch
 
