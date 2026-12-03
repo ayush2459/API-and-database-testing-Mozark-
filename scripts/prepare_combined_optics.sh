@@ -43,7 +43,7 @@ printf '%s\n' "${CONFLICTS[@]:-No merge conflicts}" > "$EVIDENCE_DIR/resolved-co
     esac
   done
 fi
-printf '%s\\n' "${CONFLICTS[@]:-No merge conflicts}" > "$EVIDENCE_DIR/resolved-conflicts.txt"
+printf '%s\n' "${CONFLICTS[@]:-No merge conflicts}" > "$EVIDENCE_DIR/resolved-conflicts.txt"
 
 # Preserve the API prototype's newer Config validation and permission handling.
 # Carry over only the database config field/registration if Git could not
