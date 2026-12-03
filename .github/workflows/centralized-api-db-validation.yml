@@ -52,7 +52,7 @@ jobs:
             git -C /tmp/optics-combined log --oneline --decorate -3 \
               > demo/artifacts/combined/combined-source-history.txt || true
             git -C /tmp/optics-combined diff --stat \
-              "$(cat demo/artifacts/combined/merge-base.txt)" HEAD \
+              033b3c559d3fb114ed3fcaff818279aa63825ec1 HEAD \
               > demo/artifacts/combined/combined-diff-stat.txt || true
           fi
 
