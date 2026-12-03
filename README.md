@@ -125,12 +125,12 @@ sequenceDiagram
         T->>D: Assert Query — status
         D-->>T: pending → processing → shipped
     end
+    T->>D: Assert Query — shipment count
+    D-->>T: 1
     loop Until API read model matches
         T->>A: Assert API — GET /orders/{id}
         A-->>T: pending → shipped
     end
-    T->>D: Assert Query — shipment count
-    D-->>T: 1
     T->>R: JUnit + db_queries.json + API logs
 ~~~
 
@@ -234,7 +234,7 @@ The CI workflow does not modify upstream repositories. It:
 1. clones the API prototype at a pinned commit;
 2. fetches the database implementation at a pinned commit;
 3. attempts a temporary merge in the CI workspace;
-4. applies a narrow, documented compatibility bridge if the two config models conflict;
+4. resolves the observed core-file conflicts by preserving the newer API runner architecture and porting the database builder, session lifecycle, error codes and keyword registration;
 5. installs the combined checkout with SQLAlchemy support;
 6. runs the database unit test, API prototype integration test, and this repository's combined positive/negative proof;
 7. uploads the raw evidence files even if a test fails.
@@ -312,7 +312,8 @@ This is not a production database-access architecture, a remote-caller security 
 
 - The API prototype and database implementation are separate, unmerged upstream branches.
 - The combined build is temporary and exists only in CI for validation.
-- A narrow compatibility bridge may be needed for the project configuration model.
+- The two branches conflict in error handling, execution registration, builder construction, session lifecycle, live integration and the dependency lockfile.
+- The temporary bridge preserves the API prototype's runner registration path, ports database support into its builder/session lifecycle, and leaves unrelated live and lockfile conflicts on the API side.
 - The proof targets the local CSV/YAML project runner path.
 - It does not establish support in optics live, MCP, optics serve, the SDK facade, optics generate, or a released Optics version.
 - It does not claim that a new unified upstream implementation has been accepted or merged.
