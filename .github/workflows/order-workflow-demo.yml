@@ -1,0 +1,25 @@
+name: Order workflow demo
+
+on:
+  push:
+    branches:
+      - demo/order-processing-live-poc
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run real-time API and database demo
+        run: python demo/run_demo.py
+      - name: Run regression tests
+        run: python -m unittest discover -s demo -p 'test_*.py' -v
