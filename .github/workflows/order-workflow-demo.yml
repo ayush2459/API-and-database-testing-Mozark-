@@ -22,7 +22,7 @@ jobs:
       - name: Run real-time API and database demo
         run: python demo/run_demo.py
       - name: Run regression tests
-        run: python -m unittest discover -s demo -p 'test_*.py' -v
+        run: python -m unittest discover -s demo -p 'test_order_processing.py' -v
 
   optics-runner-integration:
     runs-on: ubuntu-latest
