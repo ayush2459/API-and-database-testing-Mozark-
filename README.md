@@ -33,9 +33,9 @@ This repository is a personal, evidence-driven workspace for investigating that 
 
 ### Verified combined proof
 
-**PASS** — [GitHub Actions run #47041993818](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818) completed with **16 tests passed**.
+**PASS** — [GitHub Actions run #47042285273](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042285273) completed with **16 tests passed**.
 
-[Inspect the raw evidence artifact](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818/artifacts/15688409478)
+[Inspect the raw evidence artifact](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042285273/artifacts/15687774372)
 
 The same Optics run_project execution performed Invoke API, two Assert Query checks, and Assert API. The positive control persisted one shipment row and passed. The negative control let the API report shipped but omitted the shipment row; Assert API passed and Assert Query failed with E1003. Both controls generated JUnit and database query reports, and both passed the fixture-token output scan.
 
