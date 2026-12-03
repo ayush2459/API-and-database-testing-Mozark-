@@ -267,7 +267,7 @@ if ! git -C "$OPTICS_DIR" merge-base --is-ancestor "$DB_SHA" HEAD; then
 fi
 git -C "$OPTICS_DIR" status --short > "$EVIDENCE_DIR/merged-tree-status.txt"
 git -C "$OPTICS_DIR" log --oneline --decorate -3 > "$EVIDENCE_DIR/combined-source-history.txt"
-git -C "$OPTICS_DIR" diff --stat "$MERGE_BASE" HEAD > "$EVIDENCE_DIR/combined-diff-stat.txt"
+git -C "$OPTICS_DIR" diff --stat "$API_SHA" HEAD > "$EVIDENCE_DIR/combined-diff-stat.txt"
 
 cat > "$EVIDENCE_DIR/source-revisions.json" <<JSON
 {
