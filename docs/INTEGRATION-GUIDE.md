@@ -172,7 +172,7 @@ The exact-head combined CI run and artifact linked from the contribution are:
 - [Evidence ledger](evidence-ledger.md)
 - [Maintainer handoff](maintainer-handoff.md)
 
-The reported targeted run produced 16 passing test results. The run also emitted a non-fatal pytest configuration warning because `asyncio_mode` was not recognized by the installed pytest configuration; this is documented rather than hidden.
+The latest targeted CI run, [#47051659296](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47051659296), completed successfully with **21 passing test cases**, including the five SQLite read-only regression cases (four blocked write/DDL statements plus one successful read). Its [raw evidence artifact #15693545135](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47051659296/artifacts/15693545135) is available for inspection. The run also emitted one non-fatal pytest configuration warning because `asyncio_mode` was not recognized by the installed pytest configuration; this is documented rather than hidden.
 
 ## 9. Explicit scope boundary
 
