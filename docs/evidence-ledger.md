@@ -26,7 +26,35 @@ The new workflow pins the exact source commits rather than following moving bran
 
 The CI job clones both sources into a temporary directory. It does not push commits, create branches, or modify either upstream repository.
 
-## C. Required combined-run evidence
+## C. Verified combined execution
+
+[GitHub Actions run #47041993818](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818) completed successfully with 16 tests passed.
+
+[Raw evidence artifact #15688409478](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818/artifacts/15688409478) contains JUnit, db_queries.json, API logs/HAR, internal logs, positive/negative evidence manifests, source revisions, merge-base and conflict-resolution provenance.
+
+Observed positive control:
+- One API create request.
+- Assert Query passed twice: order status shipped (5 attempts) and shipment count 1 (1 attempt).
+- Assert API passed after pending responses.
+- Final database state: order shipped, one shipment row.
+- Fixture token absent from Optics output files.
+
+Observed negative control:
+- API Assert API passed and observed shipped.
+- Shipment row was intentionally omitted.
+- Assert Query failed with E1003 because it expected 1 and observed 0.
+- JUnit records Assert API PASS and Assert Query FAIL.
+- Fixture token absent from Optics output files.
+
+Pinned source revisions:
+- API prototype: 033b3c559d3fb114ed3fcaff818279aa63825ec1
+- Database implementation: ccf56930fc31c6581f59f77d2b09a4ad19cda2e7
+- Merge base: f4522a531d4e16c09b7ef75888b5449ab5e66559
+- Temporary combined commit: b2e51fb832aa91d542320a9320c5e5c750ef60af
+
+The temporary bridge preserves the API prototype's error model and shared build_keywords path, and ports the database error codes, OpticsBuilder factory/lifecycle, Session config/cleanup, Config field/registration and project-runner keyword registration. It does not modify upstream repositories.
+
+## D. Required combined-run evidence
 
 The workflow uploads an artifact named **centralized-api-database-validation-evidence**. The expected contents are:
 
@@ -46,25 +74,25 @@ The workflow uploads an artifact named **centralized-api-database-validation-evi
 
 The workflow may also retain API logs and HAR output if present. The test scans those Optics output files for the fixture token before reporting success.
 
-## D. Acceptance criteria
+## E. Acceptance criteria
 
 Do not call the combined proof successful unless all of the following are true in the same CI run:
 
-- [ ] The two pinned source revisions are recorded.
-- [ ] The temporary integration build completes with only the reviewed conflicts resolved by the compatibility bridge.
-- [ ] The conflict manifest and temporary merge commit are present.
-- [ ] The database unit test and API prototype integration tests pass.
-- [ ] The positive control passes through one Optics run_project execution.
-- [ ] The positive control produces two passing Assert Query entries.
-- [ ] The positive control produces a passing Assert API step.
-- [ ] The positive control confirms one API create request and exactly one shipment row.
-- [ ] The negative control reaches the shipped API state but has no shipment row.
-- [ ] The negative control fails specifically on the database assertion.
-- [ ] JUnit and db_queries.json are generated for both controls.
-- [ ] The fixture token is absent from Optics output files.
-- [ ] The raw artifact can be downloaded and inspected.
+- [x] The two pinned source revisions are recorded.
+- [x] The temporary integration build completes with only the reviewed conflicts resolved by the compatibility bridge.
+- [x] The conflict manifest and temporary merge commit are present.
+- [x] The database unit test and API prototype integration tests pass.
+- [x] The positive control passes through one Optics run_project execution.
+- [x] The positive control produces two passing Assert Query entries.
+- [x] The positive control produces a passing Assert API step.
+- [x] The positive control confirms one API create request and exactly one shipment row.
+- [x] The negative control reaches the shipped API state but has no shipment row.
+- [x] The negative control fails specifically on the database assertion.
+- [x] JUnit and db_queries.json are generated for both controls.
+- [x] The fixture token is absent from Optics output files.
+- [x] The raw artifact can be downloaded and inspected.
 
-## E. Reporting discipline
+## F. Reporting discipline
 
 - A configured workflow is not a test result.
 - A test result without its source revisions is incomplete evidence.
