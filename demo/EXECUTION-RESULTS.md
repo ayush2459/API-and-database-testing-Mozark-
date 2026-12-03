@@ -47,6 +47,6 @@ The order scenario was also executed through the Optics `run_project` path using
 - The integration harness independently checked SQLite and required one shipment row.
 - The test also checked that the demo authorization token did not appear in the generated Optics output files.
 
-Run evidence: https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47039713804
+Latest successful full CI run (both jobs green): https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47039784669\n\nThe first combined attempt exposed a test-discovery mistake; the workflow was corrected to keep unittest and pytest discovery separate. The corrected full run passed both jobs.
 
 **Important scope note:** the SQLite assertion is still performed by the test harness, not by Optics' `Assert Query` keyword. The #1150 API prototype and the separate #752 database PR are not yet combined in one upstream runner build. This demo therefore proves API runner integration plus persisted-state verification, not a unified in-runner API/database keyword.
