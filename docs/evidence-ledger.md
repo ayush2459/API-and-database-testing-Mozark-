@@ -28,9 +28,9 @@ The CI job clones both sources into a temporary directory. It does not push comm
 
 ## C. Verified combined execution
 
-[GitHub Actions run #47042285273](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042285273) completed successfully with 16 tests passed.
+[GitHub Actions run #47042501768](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042501768) completed successfully with 16 tests passed.
 
-[Raw evidence artifact #15687774372](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042285273/artifacts/15687774372) contains JUnit, db_queries.json, API logs/HAR, internal logs, positive/negative evidence manifests, source revisions, merge-base and conflict-resolution provenance.
+[Raw evidence artifact #15690035550](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042501768/artifacts/15690035550) contains JUnit, db_queries.json, API logs/HAR, internal logs, positive/negative evidence manifests, source revisions, merge-base and conflict-resolution provenance.
 
 Observed positive control:
 - One API create request.
@@ -50,20 +50,21 @@ Pinned source revisions:
 - API prototype: 033b3c559d3fb114ed3fcaff818279aa63825ec1
 - Database implementation: ccf56930fc31c6581f59f77d2b09a4ad19cda2e7
 - Merge base: f4522a531d4e16c09b7ef75888b5449ab5e66559
-- Temporary combined commit: eb834ecbf738e25fe6ed5b18c5d52449f196be3c
+- Temporary combined commit: 9c395eee0c4b51483f247c4bfc7e7c1393c1305e
 
 The temporary bridge preserves the API prototype's error model and shared build_keywords path, and ports the database error codes, OpticsBuilder factory/lifecycle, Session config/cleanup, Config field/registration and project-runner keyword registration. It does not modify upstream repositories.
 
-## D. Required combined-run evidence
+## D. Captured combined-run evidence
 
-The workflow uploads an artifact named **centralized-api-database-validation-evidence**. The expected contents are:
+The workflow uploads an artifact named **centralized-api-database-validation-evidence**. The verified artifact from run #47042501768 contains:
 
 | File | Purpose |
 |---|---|
 | source-revisions.json | Exact source SHAs, merge base, and temporary combined revision |
 | merge-base.txt | Common ancestor used for the integration attempt |
 | combined-source-history.txt | Temporary combined source history |
-| combined-diff-stat.txt | Scope of the temporary combined source |
+| combined-diff-stat.txt | Database integration delta relative to the pinned API prototype |
+| resolved-conflicts.txt | Conflicts encountered and the approved file-level resolution set |
 | resolved-conflicts.txt | Conflicts encountered and the approved file-level resolution set |
 | positive/evidence.json | Machine-readable positive-control outcome |
 | positive/junit_output.xml | Optics project-run JUnit report |
