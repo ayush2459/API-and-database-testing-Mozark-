@@ -28,9 +28,9 @@ The CI job clones both sources into a temporary directory. It does not push comm
 
 ## C. Verified combined execution
 
-[GitHub Actions run #47041993818](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818) completed successfully with 16 tests passed.
+[GitHub Actions run #47042285273](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042285273) completed successfully with 16 tests passed.
 
-[Raw evidence artifact #15688409478](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818/artifacts/15688409478) contains JUnit, db_queries.json, API logs/HAR, internal logs, positive/negative evidence manifests, source revisions, merge-base and conflict-resolution provenance.
+[Raw evidence artifact #15687774372](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042285273/artifacts/15687774372) contains JUnit, db_queries.json, API logs/HAR, internal logs, positive/negative evidence manifests, source revisions, merge-base and conflict-resolution provenance.
 
 Observed positive control:
 - One API create request.
@@ -50,7 +50,7 @@ Pinned source revisions:
 - API prototype: 033b3c559d3fb114ed3fcaff818279aa63825ec1
 - Database implementation: ccf56930fc31c6581f59f77d2b09a4ad19cda2e7
 - Merge base: f4522a531d4e16c09b7ef75888b5449ab5e66559
-- Temporary combined commit: b2e51fb832aa91d542320a9320c5e5c750ef60af
+- Temporary combined commit: eb834ecbf738e25fe6ed5b18c5d52449f196be3c
 
 The temporary bridge preserves the API prototype's error model and shared build_keywords path, and ports the database error codes, OpticsBuilder factory/lifecycle, Session config/cleanup, Config field/registration and project-runner keyword registration. It does not modify upstream repositories.
 
