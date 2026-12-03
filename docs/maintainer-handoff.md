@@ -23,11 +23,11 @@ The two branches do not merge cleanly. The experiment preserves the API prototyp
 
 ## Results
 
-**GitHub Actions run:** [#47042501768](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042501768)
+**GitHub Actions run:** [#47043089516](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47043089516)
 
-**Raw artifact:** [centralized-api-database-validation-evidence](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042501768/artifacts/15690035550)
+**Raw artifact:** [centralized-api-database-validation-evidence](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47043089516/artifacts/15690030462)
 
-The CI job completed successfully. Pytest emitted 16 passing test dots. It also emitted one configuration warning: asyncio_mode is not recognized by the pytest installation used for this targeted run. The warning did not fail the run and should be cleaned up in a future test-environment alignment.
+The CI job completed successfully. Pytest emitted 16 passing test dots. The database integration delta against the API prototype is 15 files, 379 insertions and 6 deletions. It also emitted one configuration warning: asyncio_mode is not recognized by the pytest installation used for this targeted run. The warning did not fail the run and should be cleaned up in a future test-environment alignment.
 
 ### Positive control
 
@@ -79,7 +79,7 @@ The downloadable CI artifact contains:
 - combined-diff-stat.txt
 - combined-source-history.txt
 
-The evidence manifest is generated from the run; the JUnit and query JSON files are the underlying test reports. The CI run and artifact should be used as the source of truth rather than screenshots or manually transcribed summaries.
+The evidence manifest is generated from the run; the JUnit and query JSON files are the underlying test reports. The CI run and artifact should be used as the source of truth rather than screenshots or manually transcribed summaries. The artifact SHA-256 is 9111e24a76aa0ca5a06daa1fcf0ebcf98a46d10474af61168e85a995ad87df99.
 
 ## Scope and limitations
 
