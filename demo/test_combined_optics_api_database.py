@@ -31,7 +31,7 @@ elements_sources:
 databases:
   - sqlalchemy:
       enabled: true
-      url: \${APP_DB_URL}
+      url: ${APP_DB_URL}
 file_log: true
 log_level: DEBUG
 """
@@ -40,9 +40,9 @@ api:
   collections:
     shop:
       name: Shop
-      base_url: \${ENV:SHOP_API_URL}
+      base_url: ${ENV:SHOP_API_URL}
       global_headers:
-        Authorization: Bearer \${ENV:SHOP_CREDS}
+        Authorization: Bearer ${ENV:SHOP_CREDS}
       apis:
         create_order:
           name: Create order
@@ -56,7 +56,7 @@ api:
               order_id: $.id
         order:
           name: Read order
-          endpoint: /orders/\${order_id}
+          endpoint: /orders/${order_id}
           request:
             method: GET
 """
@@ -235,8 +235,8 @@ def _read_db(path: str) -> tuple[str | None, int]:
 def test_api_and_database_assertions_pass_in_one_optics_project(tmp_path, shop):
     _write_project(tmp_path, [
         ["Invoke API", "shop.create_order"],
-        ["Assert Query", "SELECT status FROM orders WHERE order_id = '\${order_id}'", "shipped", "timeout=10"],
-        ["Assert Query", "SELECT COUNT(*) FROM shipments WHERE order_id = '\${order_id}'", "1", "timeout=10"],
+        ["Assert Query", "SELECT status FROM orders WHERE order_id = '${order_id}'", "shipped", "timeout=10"],
+        ["Assert Query", "SELECT COUNT(*) FROM shipments WHERE order_id = '${order_id}'", "1", "timeout=10"],
         ["Assert API", "shop.order", "$.status", "shipped", "timeout=10"],
     ])
 
@@ -295,7 +295,7 @@ def test_database_assertion_catches_missing_write_after_api_passes(tmp_path, sho
     _write_project(tmp_path, [
         ["Invoke API", "shop.create_order"],
         ["Assert API", "shop.order", "$.status", "shipped", "timeout=10"],
-        ["Assert Query", "SELECT COUNT(*) FROM shipments WHERE order_id = '\${order_id}'", "1", "timeout=0"],
+        ["Assert Query", "SELECT COUNT(*) FROM shipments WHERE order_id = '${order_id}'", "1", "timeout=0"],
     ])
 
     passed = run_project(str(tmp_path), use_printer=False)
