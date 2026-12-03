@@ -43,11 +43,11 @@ The integration called Optics run_project and executed Invoke API plus Assert AP
 
 ## 3. Combined Optics API + database proof — verified
 
-**PASS** [GitHub Actions run #47043089516](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47043089516)
+**PASS** [GitHub Actions run #47043304213](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47043304213)
 
 The run completed successfully. The targeted pytest invocation emitted 16 passing test dots and one non-fatal PytestConfigWarning because asyncio_mode was not recognized by the installed pytest configuration. It reconstructed the two pinned Optics prototype revisions in a temporary CI checkout, installed the combined runner, executed the targeted upstream tests and both combined controls, and uploaded the raw evidence artifact.
 
-[Download the combined evidence artifact from GitHub Actions](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47043089516/artifacts/15690030462)
+[Download the combined evidence artifact from GitHub Actions](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47043304213/artifacts/15688923908)
 
 ### Positive control — PASS
 
@@ -90,7 +90,7 @@ The combined run used these pinned upstream revisions:
 | API data-step prototype | Margesh06/optics-framework@033b3c559d3fb114ed3fcaff818279aa63825ec1 |
 | Database implementation | 21prnv/optics-framework@ccf56930fc31c6581f59f77d2b09a4ad19cda2e7 |
 | Merge base | f4522a531d4e16c09b7ef75888b5449ab5e66559 |
-| Temporary combined validation commit | e9da48eabf4705d204157cda28cbe3e75e227588 |
+| Temporary combined validation commit | ecb68e959173d470f9b554032a741c98dd7eaba6 |
 
 The temporary integration preserves the API prototype's newer runner/error architecture and ports the database builder, session lifecycle, config and project-runner keyword registration. The captured integration diff is 15 files, 379 insertions and 6 deletions relative to the API prototype. It is not an upstream merge and does not modify either upstream repository.
 
