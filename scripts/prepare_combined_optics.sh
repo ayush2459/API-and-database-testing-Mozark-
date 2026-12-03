@@ -26,6 +26,7 @@ git -C "$OPTICS_DIR" merge --no-commit --no-ff FETCH_HEAD
 MERGE_STATUS=$?
 set -e
 
+CONFLICTS=()
 if [ "$MERGE_STATUS" -ne 0 ]; then
   mapfile -t CONFLICTS < <(git -C "$OPTICS_DIR" diff --name-only --diff-filter=U)
   for path in "${CONFLICTS[@]}"; do
@@ -42,6 +43,7 @@ if [ "$MERGE_STATUS" -ne 0 ]; then
     esac
   done
 fi
+printf '%s\\n' "${CONFLICTS[@]:-No merge conflicts}" > "$EVIDENCE_DIR/resolved-conflicts.txt"
 
 # Preserve the API prototype's newer Config validation and permission handling.
 # Carry over only the database config field/registration if Git could not
@@ -221,12 +223,7 @@ replace_once(
     "from optics_framework.api.database import Database\n",
     "Database keyword import",
 )
-replace_once(
-    "optics_framework/api/keywords.py",
-    "KEYWORD_SOURCES = (ActionKeyword, AppManagement, FlowControl, Verifier)\n",
-    "KEYWORD_SOURCES = (ActionKeyword, AppManagement, FlowControl, Verifier, Database)\n",
-    "keyword source registry",
-)
+# Keep Database out of KEYWORD_SOURCES so the SDK facade is not extended by this experiment.
 replace_once(
     "optics_framework/api/keywords.py",
     "    verifier: Optional[Verifier] = None\n",
