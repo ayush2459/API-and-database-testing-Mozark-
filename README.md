@@ -23,10 +23,17 @@ They should remain modular and may need separate upstream pull requests. A singl
 - [Architecture](docs/architecture.md) — proposed component boundaries and data flow.
 - [Security model](docs/security-model.md) — trust boundaries and required controls.
 - [Implementation plan](docs/implementation-plan.md) — staged work and acceptance criteria.
+- [Database testing guide draft](docs/database-testing-guide-draft.md) — contributor draft based on open PR #752; not official documentation.
+- [Real-time API + database workflow proposal](docs/real-time-api-database-workflow-proposal.md) — end-to-end order workflow, sequence diagram, example project files, polling behavior, failure handling, reporting and safety requirements.
+- [Database runner regression-test plan](research/database-runner-regression-test-plan.md) — focused runner-level contribution plan aligned with issue #1150.
+- [Executable real-time order workflow demo](demo/README.md) — standalone API + SQLite proof of concept and an integration test through Optics' project runner.\n- [Optics runner integration test](demo/test_optics_runner_integration.py) — creates a project on disk, runs `run_project`, checks the JUnit report and verifies persisted SQLite state.
+- [Demo execution results](demo/EXECUTION-RESULTS.md) — observed API/database timeline and test outcome.
 
 ## Current milestone
 
-**Milestone 1: research and architecture baseline.** The documents record a snapshot of upstream as checked on 2026-12-01. Recheck the linked upstream PRs and main branch before implementation because their status can change.
+**Milestone 2: independent workflow proposal prepared.** The real-time order example demonstrates how a UI action, API state transition and persisted database state can be checked in one ordered test. The proposal is maintained in this personal repository only; it is not an official Optics feature or an upstream-approved design.
+
+Before implementation, recheck the upstream PRs, issue decisions, main branch and test conventions because they can change.
 
 ## Safety principles
 
