@@ -43,11 +43,11 @@ The integration called Optics run_project and executed Invoke API plus Assert AP
 
 ## 3. Combined Optics API + database proof — verified
 
-**PASS** [GitHub Actions run #47041993818](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818)
+**PASS** [GitHub Actions run #47042285273](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042285273)
 
 The run completed successfully with **16 tests passed**. It reconstructed the two pinned Optics prototype revisions in a temporary CI checkout, installed the combined runner, executed the targeted upstream tests and both combined controls, and uploaded the raw evidence artifact.
 
-[Download the combined evidence artifact from GitHub Actions](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818/artifacts/15688409478)
+[Download the combined evidence artifact from GitHub Actions](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042285273/artifacts/15687774372)
 
 ### Positive control — PASS
 
@@ -90,7 +90,7 @@ The combined run used these pinned upstream revisions:
 | API data-step prototype | Margesh06/optics-framework@033b3c559d3fb114ed3fcaff818279aa63825ec1 |
 | Database implementation | 21prnv/optics-framework@ccf56930fc31c6581f59f77d2b09a4ad19cda2e7 |
 | Merge base | f4522a531d4e16c09b7ef75888b5449ab5e66559 |
-| Temporary combined validation commit | b2e51fb832aa91d542320a9320c5e5c750ef60af |
+| Temporary combined validation commit | eb834ecbf738e25fe6ed5b18c5d52449f196be3c |
 
 The temporary integration preserves the API prototype's newer runner/error architecture and ports the database builder, session lifecycle, config and project-runner keyword registration. It is not an upstream merge and does not modify either upstream repository.
 
