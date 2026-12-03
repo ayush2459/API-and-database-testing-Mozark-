@@ -65,7 +65,6 @@ The workflow uploads an artifact named **centralized-api-database-validation-evi
 | combined-source-history.txt | Temporary combined source history |
 | combined-diff-stat.txt | Database integration delta relative to the pinned API prototype |
 | resolved-conflicts.txt | Conflicts encountered and the approved file-level resolution set |
-| resolved-conflicts.txt | Conflicts encountered and the approved file-level resolution set |
 | positive/evidence.json | Machine-readable positive-control outcome |
 | positive/junit_output.xml | Optics project-run JUnit report |
 | positive/db_queries.json | Database keyword attempts and verdicts |
