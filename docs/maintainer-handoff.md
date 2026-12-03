@@ -96,6 +96,10 @@ Would this positive/negative run_project integration fixture be useful as a regr
 
 We are happy to adapt the fixture to the repository's preferred test layout and naming conventions. We have not changed upstream code or opened an upstream PR as part of this experiment.
 
+## Integration and reproduction guide
+
+A maintainer-oriented guide now documents prerequisites, exact local reproduction commands, expected positive/negative outcomes, evidence locations, a staged upstream adoption approach, and the security-readiness checklist: [Maintainer Integration Guide](INTEGRATION-GUIDE.md).
+
 ## Related workspace material
 
 - [Workspace README](../README.md)
