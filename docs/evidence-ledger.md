@@ -101,3 +101,22 @@ Do not call the combined proof successful unless all of the following are true i
 - A positive test without a negative control does not demonstrate that the database assertion catches a missing write.
 - A green CI run does not certify production security, server entry points, or released-package support.
 - If the merge bridge needs changes, record them as compatibility work and do not present the temporary merge as an upstream-approved implementation.
+
+
+## G. SQLite read-only regression update (2026-12-03)
+
+[Latest GitHub Actions run #47051659296](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47051659296) completed successfully on PR head `66f95803a1b5e98328c250ca6c2a84da2dd69d1d).
+
+[Raw evidence artifact #15693545135](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47051659296/artifacts/15693545135) was uploaded successfully. Artifact SHA-256: `a88ccdc983bef4f1e5f7cf64613cf83878f3f3c225422cd662f6bb0b5db4b679`.
+
+Observed:
+- 21 pytest cases passed.
+- The existing database unit tests and maintainer API/database integration tests passed.
+- The combined positive and negative order-processing controls passed.
+- Five additional SQLite guard cases passed: four write/DDL attempts (`DELETE`, `DROP TABLE`, `CREATE TABLE`, `ALTER TABLE`) each raised `E1002` and left the original table/data unchanged; a normal `SELECT` still returned the expected row.
+- The temporary preparation script applied `PRAGMA query_only = ON` to each SQLite connection before executing the user statement.
+- One non-fatal pytest configuration warning remains: `asyncio_mode` is not recognized by the installed pytest configuration.
+
+**Important boundary:** the SQLite guard is patched only in the personal proof's temporary CI checkout. No source file in either upstream Optics repository or branch was modified. The result validates the proposed SQLite safeguard and regression behavior; it does not mean PR #752 itself has been fixed or merged upstream.
+
+The maintainer's separate prototype merge commit [8d09d0b](https://github.com/Margesh06/optics-framework/commit/8d09d0b5d4b68f79cb26f12ed37d8e2a5030eceb) includes the discussed rebase architecture changes: database error entries in the `_SPECS` registry, conditional registration through `build_keywords`, and layer assignments for the report/driver modules. This is a maintainer-owned prototype commit, not a commit from this personal proof branch.
