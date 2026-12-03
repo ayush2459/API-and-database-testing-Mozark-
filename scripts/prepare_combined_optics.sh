@@ -150,7 +150,7 @@ replace_once(
 )
 replace_once(
     "optics_framework/common/optics_builder.py",
-    "    llm_config: Optional[str | List[str | Dict]] = None\n",
+    "    llm_config: Optional[str | List[str | Dict] | List[Dict[Any, Any]]] = None\n",
     "    llm_config: Optional[str | List[str | Dict]] = None\n"
     "    database_config: List[Dict[Any, Any]] = Field(default_factory=list)\n",
     "database builder config",
