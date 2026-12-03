@@ -132,7 +132,7 @@ if self._engine.dialect.name == "sqlite":
 
 This is necessary because Python's SQLite driver can execute DDL outside the transaction rollback behavior relied on by the original engine. The additional regression test attempts `DELETE`, `DROP TABLE`, `CREATE TABLE`, and `ALTER TABLE`; each must raise `E1002` and leave the original table and row unchanged. A normal `SELECT` must still succeed.
 
-**Scope:** this guard is applied only by the personal proof's temporary CI preparation script. It is not yet a commit to the upstream Optics PR or maintainer prototype. The upstream implementation should adopt and test the equivalent guard in its own source before the feature is described as fixed.
+**Scope:** this guard is applied only by the personal proof's temporary CI preparation script. It is not yet a commit to the upstream Optics PR or maintainer prototype. The upstream implementation should adopt and test the equivalent guard in its own source before the feature is described as fixed. PostgreSQL can additionally use a read-only transaction; MySQL implicitly commits DDL, so transaction rollback is not a universal safeguard. A read-only database account remains the cross-dialect protection. The SQLite regression here does not certify PostgreSQL or MySQL behavior.
 
 ## 6. How to evaluate adoption on an upstream integration branch
 
