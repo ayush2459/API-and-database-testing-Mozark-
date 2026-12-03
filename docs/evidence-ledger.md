@@ -36,6 +36,7 @@ The workflow uploads an artifact named **centralized-api-database-validation-evi
 | merge-base.txt | Common ancestor used for the integration attempt |
 | combined-source-history.txt | Temporary combined source history |
 | combined-diff-stat.txt | Scope of the temporary combined source |
+| resolved-conflicts.txt | Conflicts encountered and the approved file-level resolution set |
 | positive/evidence.json | Machine-readable positive-control outcome |
 | positive/junit_output.xml | Optics project-run JUnit report |
 | positive/db_queries.json | Database keyword attempts and verdicts |
@@ -50,7 +51,8 @@ The workflow may also retain API logs and HAR output if present. The test scans 
 Do not call the combined proof successful unless all of the following are true in the same CI run:
 
 - [ ] The two pinned source revisions are recorded.
-- [ ] The temporary integration build completes without an unreviewed merge conflict.
+- [ ] The temporary integration build completes with only the reviewed conflicts resolved by the compatibility bridge.
+- [ ] The conflict manifest and temporary merge commit are present.
 - [ ] The database unit test and API prototype integration tests pass.
 - [ ] The positive control passes through one Optics run_project execution.
 - [ ] The positive control produces two passing Assert Query entries.
