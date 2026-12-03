@@ -43,7 +43,7 @@ The integration called Optics run_project and executed Invoke API plus Assert AP
 
 ## 3. Combined Optics API + database proof — verified
 
-<badge>PASS</badge> [GitHub Actions run #47041993818](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818)
+**PASS** [GitHub Actions run #47041993818](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818)
 
 The run completed successfully with **16 tests passed**. It reconstructed the two pinned Optics prototype revisions in a temporary CI checkout, installed the combined runner, executed the targeted upstream tests and both combined controls, and uploaded the raw evidence artifact.
 
