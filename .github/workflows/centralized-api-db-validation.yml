@@ -1,0 +1,65 @@
+name: Centralized API + database validation proof
+
+on:
+  push:
+    branches:
+      - proof/centralized-api-db-validation
+  pull_request:
+    branches:
+      - demo/order-processing-live-poc
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  combined-runner-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the evidence workspace
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Reconstruct the pinned Optics prototypes in an isolated directory
+        run: bash scripts/prepare_combined_optics.sh
+
+      - name: Install the combined Optics runner with SQLAlchemy support
+        working-directory: /tmp/optics-combined
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[sqlalchemy]"
+
+      - name: Run upstream database/API tests and the combined project proof
+        working-directory: /tmp/optics-combined
+        env:
+          CENTRALIZED_EVIDENCE_DIR: \${{ github.workspace }}/demo/artifacts/combined
+        run: |
+          python -m pytest -q \
+            tests/units/api/test_database.py \
+            tests/integration/test_data_steps.py \
+            "\${{ github.workspace }}/demo/test_combined_optics_api_database.py"
+
+      - name: Capture combined source diff summary
+        if: always()
+        run: |
+          if [ -d /tmp/optics-combined/.git ]; then
+            git -C /tmp/optics-combined log --oneline --decorate -3 \
+              > demo/artifacts/combined/combined-source-history.txt || true
+            git -C /tmp/optics-combined diff --stat \
+              "$(cat demo/artifacts/combined/merge-base.txt)" HEAD \
+              > demo/artifacts/combined/combined-diff-stat.txt || true
+          fi
+
+      - name: Upload raw test evidence and source provenance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: centralized-api-database-validation-evidence
+          path: demo/artifacts/combined/
+          if-no-files-found: warn
