@@ -23,11 +23,11 @@ The two branches do not merge cleanly. The experiment preserves the API prototyp
 
 ## Results
 
-**GitHub Actions run:** [#47043304213](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47043304213)
+**Latest GitHub Actions run:** [#47051659296](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47051659296)
 
-**Raw artifact:** [centralized-api-database-validation-evidence](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47043304213/artifacts/15688923908)
+**Latest raw artifact:** [centralized-api-database-validation-evidence #15693545135](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47051659296/artifacts/15693545135)
 
-The CI job completed successfully. Pytest emitted 16 passing test dots. The database integration delta against the API prototype is 15 files, 379 insertions and 6 deletions. It also emitted one configuration warning: asyncio_mode is not recognized by the pytest installation used for this targeted run. The warning did not fail the run and should be cleaned up in a future test-environment alignment.
+The latest CI job completed successfully with 21 passing test cases. In addition to the combined positive/negative order scenario and the upstream-pinned API/database tests, five new SQLite regression cases passed: DELETE, DROP TABLE, CREATE TABLE and ALTER TABLE are rejected with E1002 without changing the original table/data, while SELECT remains functional. The preparation script applies `PRAGMA query_only = ON` to SQLite connections before executing the query. This is a CI-only patch against the temporary checkout, not an upstream Optics commit. One non-fatal warning remains: asyncio_mode is not recognized by the pytest installation used for this targeted run.
 
 ### Positive control
 
