@@ -214,7 +214,15 @@ def test_order_api_runs_in_optics_and_database_state_is_verified(tmp_path, shop)
     ))
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(result, indent=2))
+    execution_files = [
+        path for path in (tmp_path / "execution_output").rglob("*") if path.is_file()
+    ]
+    leaked_files = [
+        path.name for path in execution_files
+        if TOKEN in path.read_text(errors="replace")
+    ]
 
+    assert not leaked_files, f"Demo token leaked into Optics output files: {leaked_files}"
     assert api_ok, "Optics project runner failed; inspect its JUnit report"
     assert database_ok, "API passed but the persisted shipment state is incorrect"
     assert shop.post_count == 1, "Create-order POST must not be repeated"
