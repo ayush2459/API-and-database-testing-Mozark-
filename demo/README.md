@@ -23,7 +23,7 @@ Its successful CI baseline is [run #47039784669](https://github.com/ayush2459/AP
 
 ## 3. Combined Optics API + database proof
 
-The test in test_combined_optics_api_database.py executes these steps in one Optics project run. This combined proof passed in [GitHub Actions run #47041993818](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818), with 16 tests passed. The [raw evidence artifact](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47041993818/artifacts/15688409478) includes JUnit and db_queries.json for both controls:
+The test in test_combined_optics_api_database.py executes these steps in one Optics project run. This combined proof passed in [GitHub Actions run #47042285273](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042285273), with 16 tests passed. The [raw evidence artifact](https://github.com/ayush2459/API-and-database-testing-Mozark-/actions/runs/47042285273/artifacts/15687774372) includes JUnit and db_queries.json for both controls:
 
 1. Invoke API creates an order.
 2. Assert Query waits for the system-of-record order status to become shipped.
