@@ -296,7 +296,7 @@ cat > "$EVIDENCE_DIR/source-revisions.json" <<JSON
   "merge_base": "$MERGE_BASE",
   "combined_validation_commit": "$MERGED_SHA",
   "integration_method": "temporary CI-only merge; no upstream branch or repository is modified",
-  "compatibility_bridge": "preserve the API prototype error model and shared build_keywords path; port database error codes, OpticsBuilder database factory/lifecycle, Session config/cleanup, Config databases field/registration, and runner keyword registration; leave live.py and poetry.lock on the API prototype side"
+  "compatibility_bridge": "preserve the API prototype error model and shared build_keywords path; port database error codes, OpticsBuilder database factory/lifecycle, Session config/cleanup, Config databases field/registration, and runner keyword registration; leave live.py and poetry.lock on the API prototype side; apply SQLite PRAGMA query_only before executing statements as a CI-only regression patch"
 }
 JSON
 
