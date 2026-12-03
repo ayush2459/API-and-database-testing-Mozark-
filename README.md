@@ -25,7 +25,7 @@ They should remain modular and may need separate upstream pull requests. A singl
 - [Implementation plan](docs/implementation-plan.md) — staged work and acceptance criteria.
 - [Database testing guide draft](docs/database-testing-guide-draft.md) — contributor draft based on open PR #752; not official documentation.
 - [Real-time API + database workflow proposal](docs/real-time-api-database-workflow-proposal.md) — end-to-end order workflow, sequence diagram, example project files, polling behavior, failure handling, reporting and safety requirements.
-- [Database runner regression-test plan](research/database-runner-regression-test-plan.md) — focused runner-level contribution plan aligned with issue #1150.
+- [Database runner regression-test plan](research/database-runner-regression-test-plan.md) — focused runner-level contribution plan aligned with issue #1150.\n- [Executable real-time order workflow demo](demo/README.md) — isolated API + SQLite proof of concept with regression tests and GitHub Actions workflow.\n- [Demo execution results](demo/EXECUTION-RESULTS.md) — observed API/database timeline and test outcome.
 
 ## Current milestone
 
